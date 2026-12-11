@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../configuration/motion_animation_config.dart';
 import '../controllers/motion_stepper_controller.dart';

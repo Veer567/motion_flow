@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Theme extension for customizing [MotionStepper] and [MotionTimeline]
 /// colors and dimensions.

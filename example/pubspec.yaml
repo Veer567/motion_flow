@@ -3,12 +3,13 @@ description: Example and learning playground for the motion_flow package.
 publish_to: none
 
 environment:
-  sdk: ^3.7.2
-  flutter: ">=3.29.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
   motion_flow:
     path: ../
 
