@@ -41,6 +41,7 @@ class _MotionFlowDemoPageState extends State<MotionFlowDemoPage> {
   late final MotionStepperController _stepperController;
   late final MotionTimelineController _timelineController;
   MotionOrientation _orientation = MotionOrientation.horizontal;
+  MotionOrientation _timelineOrientation = MotionOrientation.vertical;
 
   static const _steps = [
     MotionStep(
@@ -226,28 +227,63 @@ class _MotionFlowDemoPageState extends State<MotionFlowDemoPage> {
     return ListenableBuilder(
       listenable: _timelineController,
       builder: (context, _) {
+        final active = _timelineController.activeIndex;
+        final activeFailed = _timelineController.events[active].status ==
+            MotionEventStatus.failed;
         return Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SegmentedButton<MotionOrientation>(
+                  segments: const [
+                    ButtonSegment(
+                      value: MotionOrientation.vertical,
+                      label: Text('Vertical'),
+                    ),
+                    ButtonSegment(
+                      value: MotionOrientation.horizontal,
+                      label: Text('Horizontal'),
+                    ),
+                  ],
+                  selected: {_timelineOrientation},
+                  onSelectionChanged: (selection) {
+                    setState(() => _timelineOrientation = selection.first);
+                  },
+                ),
+              ),
+              const SizedBox(height: 24),
               Expanded(
                 child: SingleChildScrollView(
                   child: MotionTimeline(
                     controller: _timelineController,
+                    orientation: _timelineOrientation,
                     onEventTapped: _timelineController.goTo,
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.spaceBetween,
                 children: [
                   OutlinedButton(
                     onPressed: _timelineController.canRewind
                         ? _timelineController.rewind
                         : null,
                     child: const Text('Rewind'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => _timelineController.setEventStatus(
+                      active,
+                      activeFailed
+                          ? MotionEventStatus.inProgress
+                          : MotionEventStatus.failed,
+                    ),
+                    child: const Text('Toggle Failed'),
                   ),
                   TextButton(
                     onPressed: _timelineController.reset,
