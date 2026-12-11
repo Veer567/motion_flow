@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paints an animated checkmark stroke from `0.0` to `1.0` using [PathMetric].
 class MotionCheckmarkPainter extends CustomPainter {
