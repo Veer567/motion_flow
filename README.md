@@ -6,6 +6,16 @@
 
 A zero-dependency Flutter package for animated steppers and timelines with smooth state transitions, `CustomPainter` checkmarks, `ChangeNotifier` controllers, and Material 3 theming.
 
+## Demos
+
+| Horizontal stepper | Error & skipped states |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/Veer567/motion_flow/main/doc/demos/horizontal.gif" width="400" alt="Horizontal MotionStepper advancing step by step, then sweeping from the first step to the last with goTo(3)"> | <img src="https://raw.githubusercontent.com/Veer567/motion_flow/main/doc/demos/states.gif" width="400" alt="MotionStepper showing a step marked as error, cleared, then skipped before finishing"> |
+| **Vertical stepper** | **Timeline** |
+| <img src="https://raw.githubusercontent.com/Veer567/motion_flow/main/doc/demos/vertical.gif" width="400" alt="Vertical MotionStepper expanding and collapsing each step's content as it advances and goes back"> | <img src="https://raw.githubusercontent.com/Veer567/motion_flow/main/doc/demos/timeline.gif" width="400" alt="MotionTimeline advancing through order events, rewinding, and jumping to the last event"> |
+
+The caption under each demo shows the controller call that triggered the animation. Try it yourself with the interactive app in [`example/`](example/lib/main.dart).
+
 ## The Problem
 
 Flutter's built-in `Stepper` is rigid to style, snaps between states instead of animating connector progress, and doesn't include a timeline widget or dedicated `ChangeNotifier` controllers. Building custom animated steppers from scratch means juggling `AnimationController`s, `didUpdateWidget`, `CustomPainter` path metrics, `Semantics`, and RTL layout edge cases.
@@ -17,14 +27,6 @@ Flutter's built-in `Stepper` is rigid to style, snaps between states instead of 
 - **Drawn Checkmarks:** Uses `CustomPainter` + `PathMetric` to draw completed checkmarks smoothly.
 - **Full Customization:** Override styling with `MotionStepperTheme` (`ThemeExtension`), tune timing with `MotionAnimationConfig` (including `enableAnimations: false` for reduced-motion/tests), or replace nodes/connectors via `stepBuilder` and `connectorBuilder`.
 - **Accessible & Adaptive:** Built-in `Semantics` announcements, RTL support via `Directionality`, horizontal `scrollable` mode, and zero third-party dependencies.
-
-## Demos
-
-> Add your recorded GIFs under `doc/demos/` to showcase each flow in the README:
->
-> | Horizontal Stepper | Vertical Expandable | Timeline | Error & Skip States |
-> | :---: | :---: | :---: | :---: |
-> | `doc/demos/horizontal.gif` | `doc/demos/vertical.gif` | `doc/demos/timeline.gif` | `doc/demos/states.gif` |
 
 ## Platform Support
 
