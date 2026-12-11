@@ -501,6 +501,7 @@ class _MotionStepperState extends State<MotionStepper>
       button: canTap,
       selected: status == MotionStepStatus.active,
       enabled: step.isEnabled,
+      excludeSemantics: true,
       child: Opacity(
         opacity: step.isEnabled ? 1.0 : widget.disabledOpacity,
         child: InkWell(

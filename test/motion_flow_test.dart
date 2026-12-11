@@ -166,6 +166,47 @@ void main() {
 
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('renders error and skipped states, RTL, Semantics, and theme',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(
+            useMaterial3: true,
+            extensions: const [
+              MotionStepperTheme(
+                completedColor: Colors.teal,
+                errorColor: Colors.deepOrange,
+              ),
+            ],
+          ),
+          home: const Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              body: MotionStepper(
+                animationConfig: MotionAnimationConfig(enableAnimations: false),
+                steps: [
+                  MotionStep(title: 'First', status: MotionStepStatus.error),
+                  MotionStep(title: 'Second', status: MotionStepStatus.skipped),
+                  MotionStep(title: 'Third', status: MotionStepStatus.active),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.close), findsOneWidget);
+      expect(find.byIcon(Icons.remove), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Step 1 of 3, error, First'),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel('Step 3 of 3, active, Third'),
+        findsOneWidget,
+      );
+    });
   });
 
   group('MotionTimeline widget', () {
@@ -201,6 +242,30 @@ void main() {
       expect(controller.events[0].status, MotionEventStatus.completed);
 
       controller.dispose();
+    });
+
+    testWidgets('supports onEventTapped and failed status', (tester) async {
+      int? tapped;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MotionTimeline(
+              onEventTapped: (i) => tapped = i,
+              events: const [
+                MotionEvent(
+                  title: 'Payment Failed',
+                  status: MotionEventStatus.failed,
+                ),
+                MotionEvent(title: 'Retry'),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.close), findsOneWidget);
+      await tester.tap(find.text('Retry'));
+      expect(tapped, 1);
     });
   });
 }
